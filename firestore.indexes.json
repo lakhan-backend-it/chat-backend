@@ -1,0 +1,45 @@
+{
+  "indexes": [],
+  "fieldOverrides": [
+    {
+      "collectionGroup": "messages",
+      "fieldPath": "text",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "messages",
+      "fieldPath": "senderId",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "messages",
+      "fieldPath": "readAt",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "messages",
+      "fieldPath": "readBy",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "messages",
+      "fieldPath": "receipts",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "messages",
+      "fieldPath": "originalDigest",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "messages",
+      "fieldPath": "editedAt",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "messages",
+      "fieldPath": "deletedAt",
+      "indexes": []
+    }
+  ]
+}

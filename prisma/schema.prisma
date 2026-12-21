@@ -1,0 +1,36 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id          Int          @id @default(autoincrement())
+  uid         String       @unique
+  name        String
+  memberships ChatMember[]
+  groups      Chat[]
+}
+
+model Chat {
+  id        Int          @id @default(autoincrement())
+  directKey String?      @unique
+  name      String?
+  ownerId   Int?
+  owner     User?        @relation(fields: [ownerId], references: [id], onDelete: Restrict)
+  members   ChatMember[]
+  createdAt DateTime     @default(now())
+}
+
+model ChatMember {
+  chatId Int
+  userId Int
+  chat   Chat @relation(fields: [chatId], references: [id])
+  user   User @relation(fields: [userId], references: [id])
+
+  @@id([chatId, userId])
+  @@index([userId, chatId])
+}

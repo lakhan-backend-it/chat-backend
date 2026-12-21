@@ -1,0 +1,430 @@
+{
+  "info": {
+    "name": "Direct chat - local demo",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:3000"
+    },
+    {
+      "key": "a",
+      "value": "1"
+    },
+    {
+      "key": "b",
+      "value": "2"
+    },
+    {
+      "key": "chatId",
+      "value": ""
+    },
+    {
+      "key": "messageId",
+      "value": ""
+    },
+    {
+      "key": "c",
+      "value": "3"
+    }
+  ],
+  "item": [
+    {
+      "name": "Create chat",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/chat/create",
+        "header": [
+          {
+            "key": "x-user-id",
+            "value": "{{a}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"userAId\":{{a}},\"userBId\":{{b}}}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Successful status\", () => pm.expect(pm.response.code).to.be.oneOf([200, 201, 204]));",
+              "pm.collectionVariables.set(\"chatId\", pm.response.json().chatId);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Send",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/chat/{{chatId}}/message/send",
+        "header": [
+          {
+            "key": "x-user-id",
+            "value": "{{a}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"senderId\":{{a}},\"text\":\"Hello\",\"clientMessageId\":\"{{$guid}}\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Successful status\", () => pm.expect(pm.response.code).to.be.oneOf([200, 201, 204]));",
+              "pm.collectionVariables.set(\"messageId\", pm.response.json().messageId);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Get messages",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/chat/{{chatId}}/messages?limit=50",
+        "header": [
+          {
+            "key": "x-user-id",
+            "value": "{{b}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Successful status\", () => pm.expect(pm.response.code).to.be.oneOf([200, 201, 204]));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Read",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/chat/{{chatId}}/message/{{messageId}}/read",
+        "header": [
+          {
+            "key": "x-user-id",
+            "value": "{{b}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"userId\":{{b}}}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Successful status\", () => pm.expect(pm.response.code).to.be.oneOf([200, 201, 204]));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Last seen",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/chat/{{chatId}}/lastseen",
+        "header": [
+          {
+            "key": "x-user-id",
+            "value": "{{b}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"userId\":{{b}},\"messageId\":\"{{messageId}}\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Successful status\", () => pm.expect(pm.response.code).to.be.oneOf([200, 201, 204]));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "List chats",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/user/{{b}}/chats?limit=20",
+        "header": [
+          {
+            "key": "x-user-id",
+            "value": "{{b}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Successful status\", () => pm.expect(pm.response.code).to.be.oneOf([200, 201, 204]));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create group",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/chat/group",
+        "header": [
+          {
+            "key": "x-user-id",
+            "value": "{{a}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"Team\",\"memberIds\":[{{b}}]}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Successful status\", () => pm.expect(pm.response.code).to.be.oneOf([201,204]));",
+              "pm.collectionVariables.set(\"groupId\", pm.response.json().chatId);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Rename group",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/chat/{{groupId}}/group",
+        "header": [
+          {
+            "key": "x-user-id",
+            "value": "{{a}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"New team\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Successful status\", () => pm.expect(pm.response.code).to.be.oneOf([201,204]));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Add member",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/chat/{{groupId}}/members",
+        "header": [
+          {
+            "key": "x-user-id",
+            "value": "{{a}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"userId\":{{c}}}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Successful status\", () => pm.expect(pm.response.code).to.be.oneOf([201,204]));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Group send",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/chat/{{groupId}}/message/send",
+        "header": [
+          {
+            "key": "x-user-id",
+            "value": "{{a}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"senderId\":{{a}},\"text\":\"Team message\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Successful status\", () => pm.expect(pm.response.code).to.be.oneOf([201,204]));",
+              "pm.collectionVariables.set(\"groupMessageId\", pm.response.json().messageId);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Edit message",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/chat/{{groupId}}/message/{{groupMessageId}}",
+        "header": [
+          {
+            "key": "x-user-id",
+            "value": "{{a}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"text\":\"Updated message\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Successful status\", () => pm.expect(pm.response.code).to.be.oneOf([201,204]));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Delete message",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/chat/{{groupId}}/message/{{groupMessageId}}",
+        "header": [
+          {
+            "key": "x-user-id",
+            "value": "{{a}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Successful status\", () => pm.expect(pm.response.code).to.be.oneOf([201,204]));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Remove member",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/chat/{{groupId}}/members/{{c}}",
+        "header": [
+          {
+            "key": "x-user-id",
+            "value": "{{a}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Successful status\", () => pm.expect(pm.response.code).to.be.oneOf([201,204]));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

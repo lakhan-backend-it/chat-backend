@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env*
+!.env.example
+*serviceAccount*.json
+credentials*.json
+.firebase/
+*.log
+
+.testpg/
+.testtools/
